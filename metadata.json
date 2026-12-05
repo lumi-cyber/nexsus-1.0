@@ -1,0 +1,6 @@
+{
+  "name": "Nexus — Modos y Rutinas por Voz",
+  "description": "Asistente de modos y rutinas activado por voz para abrir aplicaciones y ejecutar acciones personalizadas con comandos simples.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

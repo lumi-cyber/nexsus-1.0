@@ -1,0 +1,670 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   1. GLASSMORFISMO (Default)
+   ============================================================================ */
+.nexus-canvas {
+  background-color: #e6edf7;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 82% 82%, rgba(14, 165, 233, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 16% 86%, rgba(125, 211, 252, 0.22) 0%, transparent 42%);
+  background-attachment: fixed;
+}
+
+.dark .nexus-canvas {
+  background-color: #060913;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(37, 99, 235, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 86% 16%, rgba(79, 70, 229, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 76% 84%, rgba(14, 165, 233, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(30, 58, 138, 0.28) 0%, transparent 46%);
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 38px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 33, 52, 0.64) 0%,
+    rgba(13, 19, 33, 0.48) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glass-panel-active {
+  background: linear-gradient(
+    145deg,
+    rgba(239, 246, 255, 0.84) 0%,
+    rgba(219, 234, 254, 0.62) 100%
+  );
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(59, 130, 246, 0.65);
+  box-shadow:
+    0 14px 36px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-panel-active {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 58, 138, 0.52) 0%,
+    rgba(15, 23, 42, 0.56) 100%
+  );
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  box-shadow:
+    0 16px 40px rgba(37, 99, 235, 0.24),
+    inset 0 1px 0 rgba(147, 197, 253, 0.22);
+}
+
+.glass-surface-subtle {
+  background: rgba(255, 255, 255, 0.46);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.dark .glass-surface-subtle {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Keep full-width header and bottom nav edge-to-edge across all styles */
+header.glass-panel,
+nav.glass-panel {
+  border-radius: 0 !important;
+}
+
+/* ============================================================================
+   2. NEUMORFISMO
+   ============================================================================ */
+:root[data-ui-style="neumorphism"] .nexus-canvas {
+  background-color: #e4e9f2;
+  background-image: none;
+}
+
+:root[data-ui-style="neumorphism"].dark .nexus-canvas {
+  background-color: #1b212e;
+  background-image: none;
+}
+
+:root[data-ui-style="neumorphism"] .glass-panel {
+  background: #e4e9f2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 20px;
+  box-shadow:
+    -7px -7px 16px rgba(255, 255, 255, 0.88),
+    7px 7px 16px rgba(163, 177, 198, 0.65);
+}
+
+:root[data-ui-style="neumorphism"].dark .glass-panel {
+  background: #1b212e;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    -6px -6px 15px rgba(39, 48, 67, 0.78),
+    6px 6px 15px rgba(9, 12, 19, 0.88);
+}
+
+:root[data-ui-style="neumorphism"] .glass-panel-active {
+  background: #e4e9f2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid #3b82f6;
+  border-radius: 20px;
+  box-shadow:
+    -6px -6px 14px rgba(255, 255, 255, 0.9),
+    6px 6px 14px rgba(163, 177, 198, 0.7),
+    0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+:root[data-ui-style="neumorphism"].dark .glass-panel-active {
+  background: #1e2636;
+  border: 1.5px solid #60a5fa;
+  box-shadow:
+    -6px -6px 14px rgba(39, 48, 67, 0.78),
+    6px 6px 14px rgba(9, 12, 19, 0.9),
+    0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+:root[data-ui-style="neumorphism"] .glass-surface-subtle {
+  background: #e4e9f2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 3px 3px 7px rgba(163, 177, 198, 0.58),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.88);
+}
+
+:root[data-ui-style="neumorphism"].dark .glass-surface-subtle {
+  background: #171c28;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 3px 3px 7px rgba(8, 11, 17, 0.86),
+    inset -3px -3px 7px rgba(39, 48, 67, 0.62);
+}
+
+/* ============================================================================
+   3. MINIMALISMO
+   ============================================================================ */
+:root[data-ui-style="minimalism"] .nexus-canvas {
+  background-color: #fafafa;
+  background-image: none;
+}
+
+:root[data-ui-style="minimalism"].dark .nexus-canvas {
+  background-color: #09090b;
+  background-image: none;
+}
+
+:root[data-ui-style="minimalism"] .glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+:root[data-ui-style="minimalism"].dark .glass-panel {
+  background: #111114;
+  border: 1px solid #27272a;
+  box-shadow: none;
+}
+
+:root[data-ui-style="minimalism"] .glass-panel-active {
+  background: #f4f4f5;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid #18181b;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+:root[data-ui-style="minimalism"].dark .glass-panel-active {
+  background: #18181b;
+  border: 1.5px solid #e4e4e7;
+  box-shadow: none;
+}
+
+:root[data-ui-style="minimalism"] .glass-surface-subtle {
+  background: #f4f4f5;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:root[data-ui-style="minimalism"].dark .glass-surface-subtle {
+  background: #18181b;
+  border: 1px solid #27272a;
+  box-shadow: none;
+}
+
+/* ============================================================================
+   4. CLAYMORPHISM
+   ============================================================================ */
+:root[data-ui-style="claymorphism"] .nexus-canvas {
+  background-color: #ecf1fc;
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(196, 181, 253, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 84% 20%, rgba(147, 197, 253, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 75% 86%, rgba(167, 243, 208, 0.25) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+:root[data-ui-style="claymorphism"].dark .nexus-canvas {
+  background-color: #161829;
+  background-image:
+    radial-gradient(circle at 16% 14%, rgba(99, 102, 241, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+:root[data-ui-style="claymorphism"] .glass-panel {
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5ff 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  box-shadow:
+    0 16px 32px rgba(100, 116, 166, 0.18),
+    inset 0 6px 12px rgba(255, 255, 255, 0.96),
+    inset 0 -8px 14px rgba(165, 180, 222, 0.34);
+}
+
+:root[data-ui-style="claymorphism"].dark .glass-panel {
+  background: linear-gradient(160deg, #272b45 0%, #1d2035 100%);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 18px 34px rgba(5, 7, 16, 0.55),
+    inset 0 5px 10px rgba(255, 255, 255, 0.08),
+    inset 0 -8px 14px rgba(7, 9, 20, 0.65);
+}
+
+:root[data-ui-style="claymorphism"] .glass-panel-active {
+  background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #60a5fa;
+  border-radius: 26px;
+  box-shadow:
+    0 16px 32px rgba(37, 99, 235, 0.22),
+    inset 0 5px 12px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 14px rgba(96, 165, 250, 0.28);
+}
+
+:root[data-ui-style="claymorphism"].dark .glass-panel-active {
+  background: linear-gradient(160deg, #1e3a8a 0%, #172554 100%);
+  border: 2px solid #60a5fa;
+  box-shadow:
+    0 18px 34px rgba(37, 99, 235, 0.32),
+    inset 0 5px 10px rgba(191, 219, 254, 0.16),
+    inset 0 -8px 14px rgba(8, 12, 32, 0.6);
+}
+
+:root[data-ui-style="claymorphism"] .glass-surface-subtle {
+  background: linear-gradient(160deg, #f8faff 0%, #e7eefc 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 14px rgba(100, 116, 166, 0.12),
+    inset 0 3px 6px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(165, 180, 222, 0.24);
+}
+
+:root[data-ui-style="claymorphism"].dark .glass-surface-subtle {
+  background: linear-gradient(160deg, #2d3250 0%, #232740 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 6px 16px rgba(5, 7, 16, 0.42),
+    inset 0 3px 6px rgba(255, 255, 255, 0.07),
+    inset 0 -4px 8px rgba(7, 9, 20, 0.52);
+}
+
+/* ============================================================================
+   5. FLAT DESIGN
+   ============================================================================ */
+:root[data-ui-style="flat"] .nexus-canvas {
+  background-color: #edf2f7;
+  background-image: none;
+}
+
+:root[data-ui-style="flat"].dark .nexus-canvas {
+  background-color: #0f172a;
+  background-image: none;
+}
+
+:root[data-ui-style="flat"] .glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+:root[data-ui-style="flat"].dark .glass-panel {
+  background: #1e293b;
+  border: 2px solid #334155;
+  box-shadow: none !important;
+}
+
+:root[data-ui-style="flat"] .glass-panel-active {
+  background: #eff6ff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+:root[data-ui-style="flat"].dark .glass-panel-active {
+  background: #172554;
+  border: 2px solid #3b82f6;
+  box-shadow: none !important;
+}
+
+:root[data-ui-style="flat"] .glass-surface-subtle {
+  background: #e2e8f0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none !important;
+}
+
+:root[data-ui-style="flat"].dark .glass-surface-subtle {
+  background: #0f172a;
+  border: 1px solid #334155;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+   6. MATERIAL DESIGN (M3 Tonal Elevation)
+   ============================================================================ */
+:root[data-ui-style="material"] .nexus-canvas {
+  background-color: #f3f5fa;
+  background-image: none;
+}
+
+:root[data-ui-style="material"].dark .nexus-canvas {
+  background-color: #111318;
+  background-image: none;
+}
+
+:root[data-ui-style="material"] .glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(116, 119, 127, 0.14);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.12),
+    0 4px 10px 2px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-ui-style="material"].dark .glass-panel {
+  background: #1e2028;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 2px 6px 0 rgba(0, 0, 0, 0.45),
+    0 6px 14px 2px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-ui-style="material"] .glass-panel-active {
+  background: #dde8fd;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #3b82f6;
+  border-radius: 20px;
+  box-shadow:
+    0 2px 6px 0 rgba(37, 99, 235, 0.18),
+    0 6px 16px 2px rgba(37, 99, 235, 0.1);
+}
+
+:root[data-ui-style="material"].dark .glass-panel-active {
+  background: #1c3158;
+  border: 1px solid #60a5fa;
+  box-shadow:
+    0 4px 10px 0 rgba(0, 0, 0, 0.5),
+    0 8px 20px 2px rgba(37, 99, 235, 0.22);
+}
+
+:root[data-ui-style="material"] .glass-surface-subtle {
+  background: #eaeff8;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(116, 119, 127, 0.12);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+:root[data-ui-style="material"].dark .glass-surface-subtle {
+  background: #272a34;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* ============================================================================
+   7. BENTO UI
+   ============================================================================ */
+:root[data-ui-style="bento"] .nexus-canvas {
+  background-color: #f2f2f5;
+  background-image: none;
+}
+
+:root[data-ui-style="bento"].dark .nexus-canvas {
+  background-color: #09090c;
+  background-image: none;
+}
+
+:root[data-ui-style="bento"] .glass-panel {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #e3e3ea;
+  border-radius: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-ui-style="bento"].dark .glass-panel {
+  background: #131318;
+  border: 1px solid #262630;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-ui-style="bento"] .glass-panel-active {
+  background: linear-gradient(180deg, #f8fbff 0%, #ebf3ff 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid #2563eb;
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+}
+
+:root[data-ui-style="bento"].dark .glass-panel-active {
+  background: linear-gradient(180deg, #172034 0%, #101625 100%);
+  border: 1.5px solid #60a5fa;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+}
+
+:root[data-ui-style="bento"] .glass-surface-subtle {
+  background: #f5f6f9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #e5e7ef;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+:root[data-ui-style="bento"].dark .glass-surface-subtle {
+  background: #1b1b22;
+  border: 1px solid #2b2b36;
+  box-shadow: none;
+}
+
+/* ============================================================================
+   8. Y2K DESIGN (Chrome / Aqua Metallic Revival)
+   ============================================================================ */
+:root[data-ui-style="y2k"] .nexus-canvas {
+  background-color: #dce7f8;
+  background-image:
+    radial-gradient(rgba(37, 99, 235, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 86% 84%, rgba(168, 85, 247, 0.16) 0%, transparent 45%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+:root[data-ui-style="y2k"].dark .nexus-canvas {
+  background-color: #080d1a;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+    radial-gradient(circle at 20% 14%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 82% 82%, rgba(129, 140, 248, 0.18) 0%, transparent 45%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+:root[data-ui-style="y2k"] .glass-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #edf4ff 52%, #d9e7fb 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid #6fa3f2;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -3px 8px rgba(59, 130, 246, 0.18),
+    0 5px 0 rgba(37, 99, 235, 0.18),
+    0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-ui-style="y2k"].dark .glass-panel {
+  background: linear-gradient(180deg, #1c2842 0%, #11182b 55%, #0c1222 100%);
+  border: 1.5px solid #38bdf8;
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.45),
+    inset 0 -3px 8px rgba(56, 189, 248, 0.2),
+    0 5px 0 rgba(2, 132, 199, 0.32),
+    0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-ui-style="y2k"] .glass-panel-active {
+  background: linear-gradient(180deg, #ffffff 0%, #dbeafe 50%, #bfdbfe 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #0284c7;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    0 5px 0 rgba(2, 132, 199, 0.26),
+    0 12px 26px rgba(2, 132, 199, 0.22);
+}
+
+:root[data-ui-style="y2k"].dark .glass-panel-active {
+  background: linear-gradient(180deg, #164e63 0%, #0f172a 100%);
+  border: 2px solid #38bdf8;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.55),
+    0 5px 0 rgba(14, 165, 233, 0.38),
+    0 14px 28px rgba(14, 165, 233, 0.25);
+}
+
+:root[data-ui-style="y2k"] .glass-surface-subtle {
+  background: linear-gradient(180deg, #ffffff 0%, #e1edfd 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #93c5fd;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 0 rgba(59, 130, 246, 0.14);
+}
+
+:root[data-ui-style="y2k"].dark .glass-surface-subtle {
+  background: linear-gradient(180deg, #1b253e 0%, #12192c 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.2),
+    0 2px 0 rgba(2, 132, 199, 0.22);
+}
+
+/* Official Google Sign-In button styling */
+.gsi-material-button {
+  user-select: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(116, 119, 117, 0.45);
+  border-radius: 12px;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.gsi-material-button:hover {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.dark .gsi-material-button {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #1f1f1f;
+}
+
+/* Mobile touch optimization: avoid background-attachment fixed repaint glitches on iOS/Android */
+@media (hover: none) and (pointer: coarse) {
+  .nexus-canvas,
+  .dark .nexus-canvas,
+  :root[data-ui-style="claymorphism"] .nexus-canvas,
+  :root[data-ui-style="claymorphism"].dark .nexus-canvas,
+  :root[data-ui-style="y2k"] .nexus-canvas,
+  :root[data-ui-style="y2k"].dark .nexus-canvas {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
