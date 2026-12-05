@@ -27,6 +27,7 @@ import {
   TriggerType,
 } from '../types/nexus';
 import { mapAiActionsToRoutineActions } from '../utils/nexusEngine';
+import { apiUrl } from '../utils/apiClient';
 
 interface RoutineModalProps {
   isOpen: boolean;
@@ -286,7 +287,7 @@ export function RoutineModal({
     setAiLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/nexus/suggest-routine', {
+      const res = await fetch(apiUrl('/api/nexus/suggest-routine'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

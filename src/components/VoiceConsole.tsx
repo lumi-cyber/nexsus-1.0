@@ -110,6 +110,7 @@ interface VoiceConsoleProps {
   isIOS: boolean;
   isMobile: boolean;
   onInstallPWA: () => Promise<boolean>;
+  onOpenInstallModal: () => void;
   commandInputRef?: React.RefObject<HTMLInputElement | null>;
 }
 
@@ -146,6 +147,7 @@ export function VoiceConsole({
   isIOS,
   isMobile,
   onInstallPWA,
+  onOpenInstallModal,
   commandInputRef,
 }: VoiceConsoleProps) {
   const [commandInput, setCommandInput] = useState('');
@@ -470,30 +472,41 @@ export function VoiceConsole({
           </div>
         )}
 
-        {(isInstallable || (isIOS && !isInstalled)) && (
-          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl glass-surface-subtle text-xs">
+        {!isInstalled && (
+          <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl glass-surface-subtle text-xs">
             <span className="text-slate-700 dark:text-slate-200">
-              Instala Nexus para acceso rápido y uso sin conexión
+              Descarga Nexus en tu celular o computadora
             </span>
-            {isInstallable ? (
-              <button
-                type="button"
-                onClick={() => void onInstallPWA()}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shrink-0"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Instalar</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowIOSGuide((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium shrink-0"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Instalar en iOS</span>
-              </button>
-            )}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isInstallable ? (
+                <button
+                  type="button"
+                  onClick={() => void onInstallPWA()}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Instalar</span>
+                </button>
+              ) : isIOS ? (
+                <button
+                  type="button"
+                  onClick={() => setShowIOSGuide((v) => !v)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Instalar en iOS</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenInstallModal}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Celular / PC</span>
+                </button>
+              )}
+            </div>
           </div>
         )}
 

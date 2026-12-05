@@ -5,7 +5,9 @@ import {
   ArrowRight,
   Check,
   Cloud,
+  Download,
   ExternalLink,
+  Laptop,
   Layers,
   Mic,
   Palette,
@@ -13,6 +15,7 @@ import {
   Play,
   Plus,
   Search,
+  Smartphone,
   Trash2,
   Workflow,
   X,
@@ -74,6 +77,9 @@ import {
 import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 import { useDevicePlatform } from './hooks/useDevicePlatform';
 import { getDeviceAppUrl } from './utils/deviceLinks';
+import { InstallAppModal } from './components/InstallAppModal';
+import { NexusLogo } from './components/NexusLogo';
+import { apiUrl } from './utils/apiClient';
 
 const STORAGE_KEYS = {
   modes: 'nexus_modes_v2',
@@ -83,6 +89,7 @@ const STORAGE_KEYS = {
   settings: 'nexus_settings_v2',
   logs: 'nexus_logs_v2',
   avatar: 'nexus_avatar_v1',
+  installBannerDismissed: 'nexus_install_banner_dismissed_v1',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -158,6 +165,15 @@ export default function App() {
   const [editingApp, setEditingApp] = useState<AppItem | null>(null);
   const [screenOffOpen, setScreenOffOpen] = useState(false);
   const [showQuickStyles, setShowQuickStyles] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [installBannerDismissed, setInstallBannerDismissed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(STORAGE_KEYS.installBannerDismissed) === '1';
+    } catch {
+      return false;
+    }
+  });
 
   // Avatar photo
   const [avatarPhotoUrl, setAvatarPhotoUrl] = useState<string | null>(() => {
@@ -187,7 +203,7 @@ export default function App() {
 
   const isOnline = useOnlineStatus();
   const { isInstallable, isInstalled, isIOS, install: installPWA } = usePWAInstall();
-  const { isMobile, supportsDisplayMedia } = useDevicePlatform();
+  const { isMobile, isAndroid, isMac, supportsDisplayMedia } = useDevicePlatform();
   const commandInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -577,6 +593,10 @@ export default function App() {
       }
 
       if (e.key === 'Escape') {
+        if (installModalOpen) {
+          setInstallModalOpen(false);
+          return;
+        }
         if (pendingMutation) {
           setPendingMutation(null);
           return;
@@ -622,7 +642,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [pendingMutation, addAppOpen, modalOpen]);
+  }, [installModalOpen, pendingMutation, addAppOpen, modalOpen]);
 
   const handleVoiceOrTextCommand = async (
     rawText: string,
@@ -735,7 +755,7 @@ export default function App() {
 
     setIsProcessing(true);
     try {
-      const res = await fetch('/api/nexus/interpret', {
+      const res = await fetch(apiUrl('/api/nexus/interpret'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -989,7 +1009,7 @@ export default function App() {
       `WiFi:${deviceState.wifi ? 'ON' : 'OFF'} BT:${deviceState.bluetooth ? 'ON' : 'OFF'} DND:${deviceState.dnd ? 'ON' : 'OFF'} Brillo:${deviceState.brightness}% Vol:${deviceState.volume}%`,
     ].join(' | ');
 
-    const res = await fetch('/api/nexus/assistant', {
+    const res = await fetch(apiUrl('/api/nexus/assistant'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -1160,9 +1180,76 @@ export default function App() {
           setEditingMode(null);
           setModalOpen(true);
         }}
+        showInstallButton={!isInstalled}
+        onOpenInstallModal={() => setInstallModalOpen(true)}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+        {!isInstalled && !installBannerDismissed && (
+          <section
+            aria-label="Descargar Nexus para celular o computadora"
+            className="rounded-2xl glass-panel-active p-4 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          >
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <NexusLogo className="w-10 h-10 shrink-0" />
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                  Descarga Nexus (.APK Android o app para PC)
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  Obtén el archivo .APK compilado vía GitHub Releases para celular o instálala en iPhone, Windows y Mac.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {isInstallable && (
+                <button
+                  type="button"
+                  onClick={() => void installPWA()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Instalar ahora</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setInstallModalOpen(true)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-xl transition-colors whitespace-nowrap ${
+                  isInstallable
+                    ? 'glass-surface-subtle text-slate-800 dark:text-slate-100 hover:bg-white/80 dark:hover:bg-white/10'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white font-semibold'
+                }`}
+              >
+                {isMobile ? (
+                  <Smartphone className="w-3.5 h-3.5" />
+                ) : (
+                  <Laptop className="w-3.5 h-3.5" />
+                )}
+                <span>{isInstallable ? 'Descargar .APK / PC' : 'Descargar .APK / Celular / PC'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setInstallBannerDismissed(true);
+                  try {
+                    window.localStorage.setItem(STORAGE_KEYS.installBannerDismissed, '1');
+                  } catch {
+                    // Ignore storage quota errors
+                  }
+                }}
+                aria-label="Ocultar aviso de descarga"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Primary Left Workspace */}
           <div
@@ -1913,6 +2000,7 @@ export default function App() {
               isIOS={isIOS}
               isMobile={isMobile}
               onInstallPWA={installPWA}
+              onOpenInstallModal={() => setInstallModalOpen(true)}
               commandInputRef={commandInputRef}
             />
           </div>
@@ -2118,6 +2206,18 @@ export default function App() {
           setEditingApp(null);
         }}
         onSave={handleSaveApp}
+      />
+
+      <InstallAppModal
+        isOpen={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        isInstallable={isInstallable}
+        isInstalled={isInstalled}
+        isMobile={isMobile}
+        isIOS={isIOS}
+        isAndroid={isAndroid}
+        isMac={isMac}
+        onInstallPWA={installPWA}
       />
     </div>
   );
